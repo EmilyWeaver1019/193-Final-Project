@@ -72,10 +72,27 @@ public class App {
                 JsonObject game = event.getAsJsonObject();
                 JsonObject competitions = game.getAsJsonArray("competitions").get(0).getAsJsonObject();
                 String matchup = event.get("name").getAsString();
+                ZoneDateTime kickoff = ZonedDateTime.parse(events.get("date").getAsString())
+                .withZoneSameInstant(ZoneId.systemDefault());
+                String time = kickoff.format(DateTimeFormatter.ofPattern("EEE MMM d, h:mm a"));
+                List<String> channels = new ArrayList<>();
+                if(competitions.has("broadcats")) {
+                    for (JsonElement b : competitions.getAsJsonArray("broadcasts")) {
+                        for (JsonElement n : b.getAsJsonObject().getAsJsonArray("names")) {
+                            channels.add(n.getAsString());
+                        }
+                    }
+                }
+                String channel = channels.isEmpty() ? "No channel listed" : String.join(", ", channels);
+                lines.add(time + " | " + matchup + " | " + channel);
+
             }
-        } catch (Exception e) {
+        } catch (Exception ex) {
+            IO.println("Could not load games" + ex.getMessage());
         }
+        return lines;
     }
+    
 }
 
 
