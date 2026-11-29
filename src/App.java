@@ -1,6 +1,8 @@
 import java.util.ArrayList;
 import java.util.List;
 import com.google.gson.*;
+
+import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
@@ -92,7 +94,34 @@ public class App {
         }
         return lines;
     }
-    
+    static void showGames(List<String> games) {
+        if (games.isEmpty()) {
+            IO.println("No games found.");
+            return;
+        }
+        List<String> top = new ArrayList<>();
+        List<String> rest = new ArrayList<>();
+        for (String game : games) {
+            boolean isFavorite = false;
+            for (String fav : favorites) {
+                if (game.toLowerCase().contains(fav.toLowerCase())) {
+                    isFavorite = true;
+                }
+            }
+            if (isFavorite) {
+                top.add("*" + game);
+            } else {
+                rest.add(" " + game);
+            }
+        }
+        for(String line : top) {
+            IO.println(line);
+        }
+        for(String line : rest) {
+            IO.println(line);
+        }
+    }
+
 }
 
 
