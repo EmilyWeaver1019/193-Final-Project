@@ -42,6 +42,23 @@ public class App {
                     }
                 }
                 showGames(found);
+                if(!found.isEmpty()) {
+                    String answer = IO.readln("Favorite " + team + "? (y/n): ");
+                    if (answer.equalsIgnoreCase("y")) {
+                        boolean already = false;
+                        for (String fav : favorites) {
+                            if (fav.equalsIgnoreCase(team)) {
+                                already = true;
+                            }
+                        }
+                        if(already) {
+                            IO.println(team + " is already in your favorites.");
+                        } else {
+                            favorites.add(team);
+                            IO.println(team + " added to favorites.");
+                        }
+                    }
+                }
             } else if (choice.equals("4")) {
                 if (favorites.isEmpty()) {
                     IO.println("No favorite teams added yet.");
