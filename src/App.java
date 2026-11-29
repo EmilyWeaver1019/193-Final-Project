@@ -1,7 +1,6 @@
 import java.util.ArrayList;
 import java.util.List;
 import com.google.gson.*;
-
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
@@ -23,19 +22,19 @@ public class App {
             IO.println("5) Exit");
             String choice = IO.readln("Selection: ");
             if (choice.equals("1")) {
-                showGames(getGames(LocalDate.now().toString()));
+                showGames(getGames(LocalDate.now()));
             } else if (choice.equals("2")) {
                 for (int i = 1; i <= 7; i++) {
                     LocalDate futureDate = LocalDate.now().plusDays(i);
                     IO.println("\n=== Games for " + futureDate + " ===");
-                    showGames(getGames(futureDate.toString()));
+                    showGames(getGames(futureDate));
                 }
             } else if (choice.equals("3")) {
                 String team = IO.readln("Team name: ");
                 List<String> found = new ArrayList<>();
                 for (int i = 0; i < 7; i++) {
                     LocalDate futureDate = LocalDate.now().plusDays(i);
-                    List<String> games = getGames(futureDate.toString());
+                    List<String> games = getGames(futureDate);
                     for (String game : games) {
                         if (game.toLowerCase().contains(team.toLowerCase())) {
                             found.add(game);
@@ -73,8 +72,8 @@ public class App {
             for (JsonElement event : events) {
                 JsonObject game = event.getAsJsonObject();
                 JsonObject competitions = game.getAsJsonArray("competitions").get(0).getAsJsonObject();
-                String matchup = event.get("name").getAsString();
-                ZoneDateTime kickoff = ZonedDateTime.parse(events.get("date").getAsString())
+                String matchup = game.get("name").getAsString();
+                ZonedDateTime kickoff = ZonedDateTime.parse(game.get("date").getAsString())
                 .withZoneSameInstant(ZoneId.systemDefault());
                 String time = kickoff.format(DateTimeFormatter.ofPattern("EEE MMM d, h:mm a"));
                 List<String> channels = new ArrayList<>();
