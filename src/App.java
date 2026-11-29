@@ -1,5 +1,12 @@
 import java.util.ArrayList;
 import java.util.List;
+import com.google.gson.*;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.time.*;
+import java.time.format.DateTimeFormatter;
+import java.util.*;
 
 public class App {
     static final String BASE_URL = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=";
@@ -33,15 +40,24 @@ public class App {
                         }
                     }
                 }
+                showGames(found);
             } else if (choice.equals("4")) {
-                // Handle Favorite teams
+                if (favorites.isEmpty()) {
+                    IO.println("No favorite teams added yet.");
+                } else {
+                    IO.println("\n=== Favorite Teams ===");
+                    for (String favorite : favorites) {
+                        IO.println(favorite);
+                    }
+                }
             } else if (choice.equals("5")) {
-                // Handle Exit
+                IO.println("Goodbye!");
                 break;
             } else {
                 IO.println("Invalid selection. Please try again.");
             }
         }
+
     }
 }
 
