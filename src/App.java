@@ -59,6 +59,23 @@ public class App {
         }
 
     }
+    static List<String> getGames(LocalDate date) {
+        List<String> lines = new ArrayList<>();
+        try {
+            String url = BASE_URL + date.format(DateTimeFormatter.ofPattern("yyyyMMdd"));
+            HttpClient client = HttpClient.newHttpClient();
+            HttpRequest request = HttpRequest.newBuilder().uri(URI.create(url)).build();
+            HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+            JsonObject json = JsonParser.parseString(response.body()).getAsJsonObject();
+            JsonArray events = json.getAsJsonArray("events");
+            for (JsonElement event : events) {
+                JsonObject game = event.getAsJsonObject();
+                JsonObject competitions = game.getAsJsonArray("competitions").get(0).getAsJsonObject();
+                String matchup = event.get("name").getAsString();
+            }
+        } catch (Exception e) {
+        }
+    }
 }
 
 
