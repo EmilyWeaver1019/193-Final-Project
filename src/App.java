@@ -10,9 +10,12 @@ import java.time.format.DateTimeFormatter;
 import java.util.*;
 
 public class App {
+    // ESPN API URL for NFL scoreboard
     static final String BASE_URL = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=";
+    // resets each time program is run
     static List<String> favorites = new ArrayList<>();
     public static void main(String[] args) {
+        // main option menu loop
         while (true) {
             IO.println("\n=== NFL Game Finder ===");
             IO.println("1) Today's games");
@@ -24,6 +27,7 @@ public class App {
             if (choice.equals("1")) {
                 showGames(getGames(LocalDate.now()));
             } else if (choice.equals("2")) {
+                // shows games for the next 7 days
                 for (int i = 1; i <= 7; i++) {
                     LocalDate futureDate = LocalDate.now().plusDays(i);
                     IO.println("\n=== Games for " + futureDate + " ===");
@@ -44,6 +48,7 @@ public class App {
                 showGames(found);
                 if(!found.isEmpty()) {
                     String answer = IO.readln("Favorite " + team + "? (y/n): ");
+                    // not case sensitive, checks if team is already in favorites before adding
                     if (answer.equalsIgnoreCase("y")) {
                         boolean already = false;
                         for (String fav : favorites) {
@@ -88,12 +93,15 @@ public class App {
             JsonArray events = json.getAsJsonArray("events");
             for (JsonElement event : events) {
                 JsonObject game = event.getAsJsonObject();
+                // NFL games have only one competition, so index 0 is always the game itself
                 JsonObject competitions = game.getAsJsonArray("competitions").get(0).getAsJsonObject();
                 String matchup = game.get("name").getAsString();
+                // ESPN API returns date in UTC, so convert to local time zone
                 ZonedDateTime kickoff = ZonedDateTime.parse(game.get("date").getAsString())
                 .withZoneSameInstant(ZoneId.systemDefault());
                 String time = kickoff.format(DateTimeFormatter.ofPattern("EEE MMM d, h:mm a"));
                 List<String> channels = new ArrayList<>();
+                // Broadcast information is usually missing for future games, so check if it exists before trying to access it
                 if(competitions.has("broadcats")) {
                     for (JsonElement b : competitions.getAsJsonArray("broadcasts")) {
                         for (JsonElement n : b.getAsJsonObject().getAsJsonArray("names")) {
@@ -105,12 +113,14 @@ public class App {
                 lines.add(time + " | " + matchup + " | " + channel);
 
             }
+            // catches everything so network errors and JSON parsing errors do not crash the menu loop
         } catch (Exception ex) {
             IO.println("Could not load games" + ex.getMessage());
         }
         return lines;
     }
     static void showGames(List<String> games) {
+        // Favorites are pulled to the top so user can see those first
         if (games.isEmpty()) {
             IO.println("No games found.");
             return;
