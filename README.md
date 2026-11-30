@@ -25,7 +25,7 @@ The user picks an option from a menu. The app requests game data from ESPN publi
 ### Example
 Input: 1
 Output(will change based on day): 
-... 
+'''
 Sun Nov 29, 8:20 PM | Las Vegas Raiders at Cleveland Browns | No channel listed
  Sun Nov 29, 1:00 PM | New Orleans Saints at Cincinnati Bengals | No channel listed
  Sun Nov 29, 1:00 PM | New York Giants at Indianapolis Colts | No channel listed
@@ -36,7 +36,7 @@ Sun Nov 29, 8:20 PM | Las Vegas Raiders at Cleveland Browns | No channel listed
  Sun Nov 29, 4:05 PM | New England Patriots at Los Angeles Chargers | No channel listed
  Sun Nov 29, 4:25 PM | Washington Commanders at Arizona Cardinals | No channel listed
  Sun Nov 29, 4:25 PM | Seattle Seahawks at San Francisco 49ers | No channel listed
- ...
+ '''
 
  ## Roadmap
  - [x] Fetch games from ESPN API
